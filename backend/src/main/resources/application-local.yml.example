@@ -1,0 +1,10 @@
+# Copy this file to application-local.yml (gitignored) and add your local secrets.
+spring:
+  datasource:
+    username: root
+    password: YOUR_MYSQL_PASSWORD_HERE
+
+app:
+  ai:
+    gemini:
+      api-key: YOUR_GEMINI_API_KEY_HERE
