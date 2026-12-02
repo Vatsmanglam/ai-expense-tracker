@@ -73,7 +73,7 @@ export default function AppLayout() {
               <span className="text-base font-bold tracking-tight text-white block leading-none">
                 FinWise AI
               </span>
-              <span className="text-[11px] text-slate-400">PostgreSQL + Gemini</span>
+              <span className="text-[11px] text-slate-400">Smart Finance Tracker</span>
             </div>
           </div>
           <button

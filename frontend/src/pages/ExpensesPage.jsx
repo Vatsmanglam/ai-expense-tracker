@@ -176,7 +176,7 @@ export default function ExpensesPage() {
       {/* Filters */}
       <div className="glass-card p-4 flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
-          <Search className="h-4 w-4 text-slate-500 absolute left-3.5 top-3" />
+          <Search className="h-4 w-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             placeholder="Search merchant or description..."
@@ -185,7 +185,7 @@ export default function ExpensesPage() {
               setPage(0);
               setSearch(e.target.value);
             }}
-            className="input-dark pl-10"
+            className="input-dark pl-11"
           />
         </div>
         <select

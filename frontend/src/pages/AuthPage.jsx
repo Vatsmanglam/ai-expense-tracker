@@ -45,7 +45,7 @@ export default function AuthPage() {
           </div>
           <div>
             <h1 className="text-xl font-bold text-white">FinWise AI</h1>
-            <p className="text-xs text-slate-400">Spring Boot · PostgreSQL · Gemini AI</p>
+            <p className="text-xs text-slate-400">Smart Expense &amp; Financial Insights</p>
           </div>
         </div>
 
@@ -87,14 +87,14 @@ export default function AuthPage() {
             <div>
               <label className="block text-xs font-medium text-slate-400 mb-1.5">Full Name</label>
               <div className="relative">
-                <User className="h-4 w-4 text-slate-500 absolute left-3.5 top-3" />
+                <User className="h-4 w-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   required
                   placeholder="Manglam Vats"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="input-dark pl-10"
+                  className="input-dark pl-11"
                 />
               </div>
             </div>
@@ -103,14 +103,14 @@ export default function AuthPage() {
           <div>
             <label className="block text-xs font-medium text-slate-400 mb-1.5">Email Address</label>
             <div className="relative">
-              <Mail className="h-4 w-4 text-slate-500 absolute left-3.5 top-3" />
+              <Mail className="h-4 w-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="email"
                 required
                 placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="input-dark pl-10"
+                className="input-dark pl-11"
               />
             </div>
           </div>
@@ -118,7 +118,7 @@ export default function AuthPage() {
           <div>
             <label className="block text-xs font-medium text-slate-400 mb-1.5">Password</label>
             <div className="relative">
-              <Lock className="h-4 w-4 text-slate-500 absolute left-3.5 top-3" />
+              <Lock className="h-4 w-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="password"
                 required
@@ -126,7 +126,7 @@ export default function AuthPage() {
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="input-dark pl-10"
+                className="input-dark pl-11"
               />
             </div>
           </div>
@@ -137,7 +137,7 @@ export default function AuthPage() {
                 Monthly Income (INR, optional)
               </label>
               <div className="relative">
-                <Wallet className="h-4 w-4 text-slate-500 absolute left-3.5 top-3" />
+                <Wallet className="h-4 w-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="number"
                   min="0"
@@ -145,7 +145,7 @@ export default function AuthPage() {
                   placeholder="75000"
                   value={monthlyIncome}
                   onChange={(e) => setMonthlyIncome(e.target.value)}
-                  className="input-dark pl-10"
+                  className="input-dark pl-11"
                 />
               </div>
             </div>
