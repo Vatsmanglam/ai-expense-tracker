@@ -3,6 +3,7 @@ package com.expenseai.tracker.service;
 import com.expenseai.tracker.dto.AuthResponse;
 import com.expenseai.tracker.dto.LoginRequest;
 import com.expenseai.tracker.dto.RegisterRequest;
+import com.expenseai.tracker.dto.UpdateProfileRequest;
 import com.expenseai.tracker.dto.UserProfileResponse;
 import com.expenseai.tracker.entity.Role;
 import com.expenseai.tracker.entity.User;
@@ -94,6 +95,22 @@ public class AuthService {
             user.getEmail(),
             user.getRole(),
             user.getMonthlyIncome()
+        );
+    }
+
+    @Transactional
+    public UserProfileResponse updateProfile(Long userId, UpdateProfileRequest request) {
+        User user = userRepository.findById(userId)
+            .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+        user.setFullName(request.fullName().trim());
+        user.setMonthlyIncome(request.monthlyIncome());
+        User saved = userRepository.save(user);
+        return new UserProfileResponse(
+            saved.getId(),
+            saved.getFullName(),
+            saved.getEmail(),
+            saved.getRole(),
+            saved.getMonthlyIncome()
         );
     }
 }

@@ -12,8 +12,13 @@ public interface CategoryRepository extends JpaRepository<Category, Long> {
     @Query("SELECT c FROM Category c WHERE c.user IS NULL OR c.user.id = :userId ORDER BY c.name ASC")
     List<Category> findAllAvailableForUser(@Param("userId") Long userId);
 
+    @Query("SELECT c FROM Category c WHERE c.id = :id AND (c.user IS NULL OR c.user.id = :userId)")
+    Optional<Category> findAccessibleById(@Param("id") Long id, @Param("userId") Long userId);
+
     @Query("SELECT c FROM Category c WHERE LOWER(c.name) = LOWER(:name) AND (c.user IS NULL OR c.user.id = :userId)")
     Optional<Category> findByNameForUser(@Param("name") String name, @Param("userId") Long userId);
 
     boolean existsByNameIgnoreCaseAndUserIsNull(String name);
+
+    boolean existsByNameIgnoreCaseAndUserId(String name, Long userId);
 }

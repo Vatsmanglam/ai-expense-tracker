@@ -1,7 +1,12 @@
 # Compiled / Build artifacts
 backend/target/
+backend/src/main/resources/static/
 frontend/node_modules/
 frontend/dist/
+
+# Local PostgreSQL cluster & logs
+.pgdata/
+*.log
 
 # Local secrets & environment files
 .env

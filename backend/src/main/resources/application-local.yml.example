@@ -1,10 +1,13 @@
 # Copy this file to application-local.yml (gitignored) and add your local secrets.
 spring:
   datasource:
-    username: root
-    password: YOUR_MYSQL_PASSWORD_HERE
+    url: jdbc:postgresql://127.0.0.1:5433/expense_tracker_db
+    username: postgres
+    password: YOUR_POSTGRES_PASSWORD_HERE
 
 app:
   ai:
+    provider: gemini
     gemini:
       api-key: YOUR_GEMINI_API_KEY_HERE
+      model: gemini-flash-latest

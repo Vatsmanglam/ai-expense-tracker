@@ -1,0 +1,43 @@
+databases:
+  - name: finwise-db
+    plan: free
+    databaseName: expense_tracker_db
+    user: finwise_user
+
+services:
+  - type: web
+    name: finwise-ai-expense-tracker
+    runtime: docker
+    plan: free
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: PORT
+        value: "8085"
+      - key: PGHOST
+        fromDatabase:
+          name: finwise-db
+          property: host
+      - key: PGPORT
+        fromDatabase:
+          name: finwise-db
+          property: port
+      - key: PGDATABASE
+        fromDatabase:
+          name: finwise-db
+          property: database
+      - key: PGUSER
+        fromDatabase:
+          name: finwise-db
+          property: user
+      - key: PGPASSWORD
+        fromDatabase:
+          name: finwise-db
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
+      - key: AI_PROVIDER
+        value: gemini
+      - key: GEMINI_MODEL
+        value: gemini-flash-latest
+      - key: GEMINI_API_KEY
+        sync: false
